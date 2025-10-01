@@ -1,0 +1,118 @@
+# Product Management Backend README
+
+## Overview
+
+This is the backend for the Product Management system, built using Node.js, Express, MongoDB, and integrated with Google OAuth and Stripe for payments. Admin users can manage products, while regular users can browse, add products to cart, and place orders.
+
+## Features
+
+### User Roles
+
+* **Admin**: Can create, update, delete products and bulk import products from a third-party API.
+* **User**: Can view products, add them to the cart, and place orders.
+
+### Functionalities
+
+* Google OAuth login.
+* CRUD operations on products.
+* Bulk product creation using a dummy API.
+* Cart management: add/remove products.
+* Place orders with Stripe payment integration.
+* Webhook to update payment status.
+
+## Technologies Used
+
+* Node.js & Express
+* MongoDB & Mongoose
+* Passport.js (Google OAuth)
+* Stripe API for payments
+* Axios for external API calls
+* dotenv for environment variable management
+
+## Setup Instructions
+
+### Prerequisites
+
+* Node.js >= 18
+* MongoDB instance
+* Stripe account (for payments)
+* Google OAuth credentials (Client ID and Client Secret)
+
+### Installation
+
+1. Clone the repository:
+
+git clone <repo-url>
+cd backend
+
+2. Install dependencies:
+
+npm install
+
+3. Create a `.env` file in the root directory with the following:
+
+PORT=5000
+MONGO_URI=<your-mongo-db-uri>
+GOOGLE_CLIENT_ID=<your-google-client-id>
+GOOGLE_CLIENT_SECRET=<your-google-client-secret>
+STRIPE_SECRET_KEY=<your-stripe-secret-key>
+STRIPE_WEBHOOK_SECRET=<your-stripe-webhook-secret>
+SESSION_SECRET=<your-session-secret>
+
+### Running the Server
+
+npm run dev
+
+The server will run on `http://localhost:5000`.
+
+## API Endpoints
+
+### Authentication
+
+* `GET /auth/google` - Redirects to Google login.
+* `GET /auth/google/callback` - Google OAuth callback.
+* `GET /auth/logout` - Logout user.
+* `GET /auth/user` - Get logged-in user info.
+
+### Products
+
+* `GET /products` - Fetch all products (supports filters: `category`, `minPrice`, `maxPrice`).
+* `GET /products/:id` - Fetch a single product.
+* `POST /products/add` - Add a product (Admin only).
+* `PUT /products/update/:id` - Update a product (Admin only).
+* `DELETE /products/delete/:id` - Delete a product (Admin only).
+* `POST /products/bulk-add` - Bulk add products from external API (Admin only).
+
+### Cart
+
+* `GET /cart` - Fetch logged-in user's cart.
+* `POST /cart/add` - Add product to cart.
+* `POST /cart/remove` - Remove product from cart.
+
+### Orders
+
+* `POST /order` - Place order (creates Stripe payment intent).
+* `POST /order/webhook` - Stripe webhook to update order payment status.
+* `GET /order/history` - Fetch user order history.
+
+## Admin Operations
+
+* Admin can create, update, delete, and bulk import products.
+* Regular users will not see admin-only buttons.
+
+## Testing
+
+1. Use Postman or similar tools to test endpoints.
+2. Ensure MongoDB is running.
+3. Test Google login and Stripe payment flow.
+
+## Notes
+
+* Use proper CORS configuration if frontend runs on a different port.
+* Make sure `withCredentials: true` is set in Axios calls for session handling.
+
+## References
+
+* [Next.js Frontend README](#) (if applicable)
+* [Stripe Docs](https://stripe.com/docs)
+* [Passport Google OAuth Docs](http://www.passportjs.org/packages/passport-google-oauth20/)
