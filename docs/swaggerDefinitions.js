@@ -3,7 +3,7 @@
  * openapi: 3.0.0
  * info:
  *   title: Product Management API
- *   version: 1.0.0
+ *   version: 1.1.0
  *   description: |
  *     API for Product Management including Products, Cart, Orders, Invoice, and Google OAuth authentication.
  * servers:
@@ -109,6 +109,13 @@
  *           example: "pi_1Fxxxxxxx"
  *
  * paths:
+ *   /auth/google:
+ *     get:
+ *       summary: Login with Google OAuth
+ *       responses:
+ *         '302':
+ *           description: Redirects to Google OAuth login
+ *
  *   /products:
  *     get:
  *       summary: Get all products
@@ -151,6 +158,24 @@
  *         '201':
  *           description: Product created successfully
  *
+ *   /products/bulk:
+ *     post:
+ *       summary: Bulk create products from dummy API (Admin only)
+ *       responses:
+ *         '201':
+ *           description: Products created in bulk
+ *           content:
+ *             application/json:
+ *               schema:
+ *                 type: object
+ *                 properties:
+ *                   message:
+ *                     type: string
+ *                     example: "Products created in bulk"
+ *                   count:
+ *                     type: integer
+ *                     example: 10
+ *
  *   /cart:
  *     get:
  *       summary: Get current user's cart
@@ -173,10 +198,8 @@
  *               properties:
  *                 productId:
  *                   type: string
- *                   example: "68dc1e8cb48935302d5afd2a"
  *                 quantity:
  *                   type: integer
- *                   example: 2
  *       responses:
  *         '200':
  *           description: Item added to cart
@@ -192,7 +215,6 @@
  *               properties:
  *                 productId:
  *                   type: string
- *                   example: "68dc1e8cb48935302d5afd2a"
  *       responses:
  *         '200':
  *           description: Item removed from cart
@@ -219,7 +241,6 @@
  *           required: true
  *           schema:
  *             type: string
- *           description: Order ID
  *       responses:
  *         '200':
  *           description: Order details
@@ -233,7 +254,6 @@
  *           required: true
  *           schema:
  *             type: string
- *           description: Order ID
  *       responses:
  *         '200':
  *           description: PDF file stream
